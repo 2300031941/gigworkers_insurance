@@ -6,11 +6,16 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
-    allowedHosts: ['gigworkers-insurance-modelminds-f.onrender.com'],
+    allowedHosts: [
+      'gigworkers-insurance-modelminds-f.onrender.com',
+      'gigworkers-insurance-modelminds.onrender.com',
+      'gigworkers_insurance_modelminds.onrender.com'
+    ],
     proxy: {
       '/api': {
         target: process.env.VITE_API_URL || 'http://localhost:8081',
         changeOrigin: true,
+        secure: true,
       },
     },
   },
